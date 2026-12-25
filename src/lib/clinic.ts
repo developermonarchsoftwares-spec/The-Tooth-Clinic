@@ -11,6 +11,19 @@ export const messageLink = (message: string) =>
   `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 export const CLINIC = {
   name,
+  doctor: {
+    name: "Dr. Balarama Krishna",
+    specialty: "Orthodontics and Dentofacial Orthopaedics",
+    profile: "https://www.docindia.org/doctors/coimbatore/dr-balarama-krishna-dentist",
+    education: [
+      {
+        degree: "MDS",
+        year: 2022,
+        school: "All India Institute of Medical Sciences (AIIMS), Bhubaneswar",
+      },
+      { degree: "BDS", year: 2019, school: "Tamil Nadu Government Dental College, Chennai" },
+    ],
+  },
   location,
   address,
   phone,

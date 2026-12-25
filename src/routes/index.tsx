@@ -162,7 +162,7 @@ function Home() {
             bring your questions about the options, timing and costs.
           </p>
           <Link
-            to="/doctor"
+            to="/about"
             className="link-u mt-8 inline-flex items-center gap-2 font-normal text-mauve-strong"
           >
             About our clinic <ArrowRight className="size-4" />
@@ -185,7 +185,7 @@ function Home() {
       <section className="bg-surface-alt section-y">
         <div className="container-x">
           <Reveal>
-            <SectionTitle script="Meet" title="Your dental team" />
+            <SectionTitle script="Meet" title="Your orthodontist" />
           </Reveal>
           <Reveal className="mt-14">
             <div className="group relative grid overflow-hidden md:grid-cols-2">
@@ -204,25 +204,26 @@ function Home() {
               </div>
               <div className="bg-white p-10 md:p-16">
                 <p className="text-[13px] uppercase tracking-[0.25em] text-mauve-strong">
-                  Our clinic
+                  {CLINIC.name}
                 </p>
                 <h3 className="caps mt-4 text-[clamp(26px,3vw,38px)] leading-tight text-ink">
-                  {CLINIC.name}
+                  {CLINIC.doctor.name}
                 </h3>
                 <p className="mt-3 font-normal text-ink-soft">{CLINIC.location}</p>
                 <p className="mt-8 leading-7 text-ink-soft">
-                  Start with a conversation about your teeth. Tell us what feels uncomfortable, what
-                  you would like to change and what questions you have for the dentist.
+                  {CLINIC.doctor.name} specialises in {CLINIC.doctor.specialty}. Learn about his
+                  training and how to prepare for your first visit.
                 </p>
                 <div className="mt-10 flex flex-wrap gap-4">
                   <a href={CLINIC.whatsapp} target="_blank" rel="noreferrer" className="btn">
                     Book an Appointment
                   </a>
                   <Link
-                    to="/doctor"
+                    to="/about"
+                    hash="doctor"
                     className="link-u inline-flex items-center px-2 font-normal text-ink"
                   >
-                    Clinic details
+                    Meet the doctor
                   </Link>
                 </div>
               </div>

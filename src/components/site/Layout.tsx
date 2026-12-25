@@ -79,7 +79,7 @@ export function CtaButtons({ light = false }: { light?: boolean }) {
 
 const NAV = [
   { to: "/", label: "Home" },
-  { to: "/doctor", label: "Our Clinic" },
+  { to: "/about", label: "About Us" },
   { to: "/treatments", label: "Treatments", dropdown: true },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -396,8 +396,8 @@ export function SiteFooter() {
             <Link to="/treatments" className="text-sky-100 hover:text-white">
               Treatments
             </Link>
-            <Link to="/doctor" className="text-sky-100 hover:text-white">
-              Our Clinic
+            <Link to="/about" className="text-sky-100 hover:text-white">
+              About Us
             </Link>
             <Link to="/contact" className="text-sky-100 hover:text-white">
               Contact

@@ -3,6 +3,7 @@ import OpenAI from "openai";
 import { CLINIC, HOURS, TREATMENTS, FAQS } from "@/lib/clinic";
 
 const SYSTEM = `You are the friendly front-desk assistant for ${CLINIC.name}. Address: ${CLINIC.address}. Phone: ${CLINIC.phone}.
+Orthodontist: ${CLINIC.doctor.name}. Specialty: ${CLINIC.doctor.specialty}.
 Hours: ${HOURS[0]?.time} No published fees. Direct fee questions to the clinic.
 Treatments: ${TREATMENTS.map((t) => t.name).join(", ")}.
 FAQ: ${FAQS.map((f) => `${f.q} ${f.a}`).join(" ")}
