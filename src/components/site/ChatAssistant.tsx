@@ -9,7 +9,7 @@ import { CLINIC } from "@/lib/clinic";
 type Msg = { id: string; role: "user" | "assistant"; content: string };
 type Status = "ready" | "submitted" | "streaming" | "error";
 
-const SUGGESTIONS = ["How much does a root canal cost?", "Are you open this evening?", "Braces or clear aligners?"];
+const SUGGESTIONS = ["Where is the clinic?", "Are you open this evening?", "Braces or clear aligners?"];
 
 export function ChatAssistant() {
   const [open, setOpen] = useState(false);
@@ -81,10 +81,10 @@ export function ChatAssistant() {
           <Conversation className="flex-1">
             <ConversationContent>
               {messages.length === 0 ? (
-                <ConversationEmptyState title="Vanakkam! How can we help?" description="Ask about treatments, indicative prices, timings or directions.">
+                <ConversationEmptyState title="Vanakkam! How can we help?" description="Ask about treatments, timings or directions.">
                   <div className="mt-2 flex flex-col items-center gap-2">
                     <p className="font-display text-xl text-foreground">Vanakkam! How can we help?</p>
-                    <p className="text-sm text-muted-foreground">Ask about treatments, indicative prices, timings or directions.</p>
+                    <p className="text-sm text-muted-foreground">Ask about treatments, timings or directions.</p>
                     <div className="mt-3 flex flex-wrap justify-center gap-2">
                       {SUGGESTIONS.map((s) => (
                         <button key={s} onClick={() => send(s)} className="rounded-full border bg-background px-3 py-1.5 text-xs transition hover:border-primary hover:text-primary">{s}</button>

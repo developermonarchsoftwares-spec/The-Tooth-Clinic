@@ -21,11 +21,8 @@ const SCHEMA = {
   url: "/",
   hasMap: CLINIC.maps,
   name: CLINIC.name,
-  telephone: "+919363104325",
-  email: CLINIC.email,
-  address: { "@type": "PostalAddress", streetAddress: "581/1, 3rd Floor, Pinnacle Krishna Building, DB Road, RS Puram", addressLocality: "Coimbatore", addressRegion: "Tamil Nadu", addressCountry: "IN" },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: CLINIC.rating, reviewCount: CLINIC.reviews },
-  employee: { "@type": "Person", name: CLINIC.doctor, jobTitle: CLINIC.credentials },
+  telephone: CLINIC.phone,
+  address: CLINIC.address,
 };
 
 function NotFoundComponent() {
@@ -95,8 +92,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dr. Ajay's Dental Centre | Dental Clinic RS Puram Coimbatore" },
-      { name: "description", content: "Dental clinic in RS Puram, Coimbatore led by orthodontist Dr. Ajay Kumar N Sachdev." },
+      { title: [CLINIC.name, CLINIC.location].join(" | ") },
+      {
+        name: "description",
+        content:
+          "Explore braces, Invisalign, dental implants and root canal treatment at " +
+          CLINIC.name +
+          ", " +
+          CLINIC.location,
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -105,11 +109,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "icon", href: "/clinic-logo.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Aboreto&family=Allison&family=Sora:wght@200;300;400;500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Aboreto&family=Allison&family=Sora:wght@200;300;400;500&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -123,7 +129,10 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }}
+        />
       </head>
       <body>
         {children}

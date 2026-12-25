@@ -12,20 +12,21 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ───────────────────────── Design tokens ─────────────────────────
- * One accent only (soft mauve). No UI gradients. Shadow only on the
+ * Sky blue with gold logo accent. No UI gradients. Shadow only on the
  * sticky header. Square cards, 7px buttons.
  */
 :root {
-  --accent-raw: #908592;
-  --accent-strong: #7a6f7c;
-  --ink: #312a23;
-  --ink-soft: #524c46;
-  --ink-deep: #181818;
+  --accent-raw: #137ca8;
+  --accent-strong: #006da3;
+  --ink: #103751;
+  --ink-soft: #38596c;
+  --ink-deep: #0c3855;
   --surface: #ffffff;
-  --surface-alt: #fcfcfc;
+  --surface-alt: #e6f7ff;
   --on-dark: #ffffff;
-  --script: color-mix(in srgb, #908592 55%, transparent);
-  --rule: #e9e5ea;
+  --script: #c79a3b;
+  --script-light: #ffdb86;
+  --rule: #bfdfed;
 
   --container: 1135px;
   --btn-radius: 7px;
@@ -170,4 +171,30 @@
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee-track, .hero-media, .hero-in, .word-in, .progress-fill { animation: none !important; }
   .hero-in { opacity: 1; }
+}
+
+/* Visible icon windows in the supplied 1798 x 783 reference. */
+.treatment-art {
+  display: block;
+  width: 100px;
+  height: 100px;
+  background: url("./assets/treatment-reference.png") no-repeat;
+  background-size: 1798px 783px;
+}
+.art-0 { background-position: -307px -326px; }
+.art-1 { background-position: -544px -326px; }
+.art-2 { background-position: -782px -326px; }
+.art-3 { background-position: -1019px -326px; }
+.art-4 { background-position: -1256px -326px; }
+.art-5 { background-position: -1494px -326px; }
+.art-6 { background-position: -307px -571px; }
+.art-7 { background-position: -544px -571px; }
+.art-8 { background-position: -782px -571px; }
+.art-9 { background-position: -1019px -571px; }
+.art-10 { background-position: -1256px -571px; }
+.art-11 { background-position: -1494px -571px; }
+@theme inline {
+ --font-treatment: "Poppins", "Sora", sans-serif;
+ --color-treatment-bg: #f0f6fd;
+ --color-treatment-ink: #191c21;
 }

@@ -1,38 +1,43 @@
-import { createFileRoute } from "@tanstack/react-router";
-import interior from "@/assets/clinic-interior.jpg";
-import smile from "@/assets/smile-patient.jpg";
-import { TREATMENT_PAGES } from "@/lib/clinic";
-import { Reveal } from "@/components/site/Reveal";
-import { PageHero } from "@/components/site/PageHero";
-import { SpecialityTile } from "@/components/site/Home";
-import { BookButton } from "@/components/site/Layout";
-
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { CLINIC, TREATMENTS } from "@/lib/clinic";
+import { TreatmentGrid } from "@/components/site/TreatmentGrid";
+import { SectionTitle } from "@/components/site/Layout";
 export const Route = createFileRoute("/treatments/")({
   head: () => ({
     meta: [
-      { title: "Dental Treatments & Prices | Dr. Ajay's Dental Centre, RS Puram" },
-      { name: "description", content: "Braces, clear aligners, implants, root canals, crowns and cleaning in RS Puram, Coimbatore, with indicative prices." },
+      { title: "Dental treatments in " + CLINIC.location + " | " + CLINIC.name },
+      {
+        name: "description",
+        content:
+          "Compare braces and Invisalign, explore dental implants and learn what happens during root canal treatment at " +
+          CLINIC.name +
+          " in " +
+          CLINIC.location +
+          ".",
+      },
     ],
   }),
-  component: Treatments,
-});
-
-function Treatments() {
-  return (
-    <>
-      <PageHero script="Discover" title="What We Treat">
-        Six core treatments, each explained before we begin. Prices shown are indicative; your exact cost is confirmed at your visit.
-      </PageHero>
-      <section className="container-x section-y">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [&_a]:!w-full">
-          {TREATMENT_PAGES.map((t, i) => (
-            <Reveal key={t.slug} delay={(i % 3) * 80}>
-              <SpecialityTile slug={t.slug} name={t.name} price={t.price} img={i % 2 ? smile : interior} index={i} />
-            </Reveal>
+  component: () => (
+    <div className="pt-[80px]">
+      <TreatmentGrid page />
+      <section className="container-x py-20">
+        <SectionTitle script="Learn" title="Which treatment fits your needs?" />
+        <div className="mt-10 grid gap-x-14 gap-y-10 md:grid-cols-2">
+          {TREATMENTS.map((t) => (
+            <article key={t.slug} className="border-t pt-6">
+              <h3 className="text-2xl font-normal">{t.topic}</h3>
+              <p className="mt-4 leading-7 text-ink-soft">{t.desc}</p>
+              <Link
+                className="link-u mt-5 inline-block font-medium text-primary"
+                to="/treatments/$slug"
+                params={{ slug: t.slug }}
+              >
+                {t.name}
+              </Link>
+            </article>
           ))}
         </div>
-        <div className="mt-20 text-center"><BookButton label="Book Your Consultation" /></div>
       </section>
-    </>
-  );
-}
+    </div>
+  ),
+});

@@ -26,7 +26,7 @@ export function StatCard({ value, decimals = 0, suffix = "", label, hint, href, 
     </>
   );
   const cls = "group flex h-36 w-full flex-col items-center justify-center rounded-[10px] bg-mauve px-4 py-5 text-center text-white transition-all duration-300 hover:-translate-y-1 hover:bg-mauve-strong hover:shadow-lg focus-visible:-translate-y-1 focus-visible:bg-mauve-strong focus-visible:outline-none";
-  return href ? <a href={href} target="_blank" rel="noreferrer" className={cls}>{body}</a> : <div tabIndex={0} className={cls}>{body}</div>;
+  return href ? <a href={href} target={href.startsWith("#") ? undefined : "_blank"} rel="noreferrer" className={cls}>{body}</a> : <div tabIndex={0} className={cls}>{body}</div>;
 }
 
 /* ───────────── Horizontal carousel (scroll-snap, no library) ───────────── */
@@ -54,7 +54,7 @@ export function Carousel({ children, label, className = "", controls = true }: {
 }
 
 /* ───────────── SpecialityTile ───────────── */
-export function SpecialityTile({ slug, name, price, img, index }: { slug: string; name: string; price: string; img: string; index: number }) {
+export function SpecialityTile({ slug, name, topic, img, index }: { slug: string; name: string; topic: string; img: string; index: number }) {
   return (
     <Link to="/treatments/$slug" params={{ slug }} className="group relative block aspect-[4/5] w-[78vw] shrink-0 snap-start overflow-hidden sm:w-[46vw] lg:w-[340px]">
       <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: `${(index * 23) % 100}% center` }} />
@@ -62,7 +62,7 @@ export function SpecialityTile({ slug, name, price, img, index }: { slug: string
       <span className="absolute left-6 top-6 text-[13px] font-normal tracking-[0.2em] text-white/80">0{index + 1}</span>
       <div className="absolute inset-x-6 bottom-6 text-white">
         <h3 className="caps text-[19px] leading-snug md:text-[21px]">{name}</h3>
-        <p className="mt-2 text-[14px] text-white/75">{price}</p>
+        <p className="mt-2 text-[14px] text-white/75">{topic}</p>
         <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-normal opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">Learn more <ArrowRight className="size-4" /></span>
       </div>
     </Link>
@@ -70,7 +70,7 @@ export function SpecialityTile({ slug, name, price, img, index }: { slug: string
 }
 
 /* ───────────── TreatmentTabs (vertical tabs + accent panel) ───────────── */
-export function TreatmentTabs({ items }: { items: { name: string; desc: string; price: string; slug: string; img: string }[] }) {
+export function TreatmentTabs({ items }: { items: { name: string; desc: string; question: string; slug: string; img: string }[] }) {
   const [active, setActive] = useState(0);
   const cur = items[active]!;
   return (
@@ -96,8 +96,8 @@ export function TreatmentTabs({ items }: { items: { name: string; desc: string; 
         <div key={cur.slug} className="hero-in flex flex-col justify-center p-8 md:p-12">
           <h3 className="caps text-[24px] leading-snug md:text-[28px]">{cur.name}</h3>
           <p className="mt-5 leading-7 text-white/90">{cur.desc}</p>
-          <p className="mt-6 text-[14px] uppercase tracking-[0.15em] text-white/70">Indicative</p>
-          <p className="text-[20px] font-normal">{cur.price}</p>
+          <p className="mt-6 text-[14px] uppercase tracking-[0.15em] text-white/70">Common question</p>
+          <p className="text-[20px] font-normal">{cur.question}</p>
           <Link to="/treatments/$slug" params={{ slug: cur.slug }} className="btn-ghost mt-8 self-start">Read more</Link>
         </div>
         <img key={cur.img + active} src={cur.img} alt="" loading="lazy" className="hero-in h-72 w-full object-cover md:h-full" style={{ objectPosition: `${(active * 31) % 100}% center` }} />
@@ -106,8 +106,8 @@ export function TreatmentTabs({ items }: { items: { name: string; desc: string; 
   );
 }
 
-/* ───────────── ReviewSlider ───────────── */
-export function ReviewSlider({ reviews }: { reviews: { name: string; source: string; text: string }[] }) {
+/* ───────────── VisitSlider ───────────── */
+export function VisitSlider({ reviews }: { reviews: { name: string; source: string; text: string }[] }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -122,12 +122,10 @@ export function ReviewSlider({ reviews }: { reviews: { name: string; source: str
         {reviews.map((r, k) => (
           <figure
             key={r.name}
-            className={`flex flex-col bg-[#f4f3f4] p-8 transition-all duration-500 md:p-10 ${k === i ? "opacity-100 md:-translate-y-2" : "opacity-60"} ${k === i ? "" : "hidden md:flex"}`}
+            className={`flex flex-col bg-surface-alt p-8 transition-all duration-500 md:p-10 ${k === i ? "opacity-100 md:-translate-y-2" : "opacity-60"} ${k === i ? "" : "hidden md:flex"}`}
           >
-            <div className="flex gap-1 text-mauve-strong" aria-label="5 out of 5 stars">
-              {Array.from({ length: 5 }).map((_, s) => <Star key={s} className="size-4 fill-current" />)}
-            </div>
-            <blockquote className="mt-6 flex-1 text-[17px] leading-8 text-ink">"{r.text}"</blockquote>
+            <span className="text-primary">0{k+1}</span>
+            <blockquote className="mt-6 flex-1 text-[17px] leading-8 text-ink">{r.text}</blockquote>
             <figcaption className="mt-8">
               <p className="caps text-[15px] text-ink">{r.name}</p>
               <p className="text-[14px] text-ink-soft">{r.source}</p>
@@ -137,7 +135,7 @@ export function ReviewSlider({ reviews }: { reviews: { name: string; source: str
       </div>
       <div className="mt-10 flex items-center gap-4">
         {reviews.map((r, k) => (
-          <button key={r.name} aria-label={`Show review ${k + 1}`} onClick={() => setI(k)} className="relative h-[3px] flex-1 overflow-hidden bg-[var(--rule)]">
+          <button key={r.name} aria-label={`Show step ${k + 1}`} onClick={() => setI(k)} className="relative h-[3px] flex-1 overflow-hidden bg-[var(--rule)]">
             {k < i && <span className="absolute inset-0 bg-mauve" />}
             {k === i && <span key={`${i}-${paused}`} className={`absolute inset-0 bg-mauve ${paused ? "" : "progress-fill"}`} />}
           </button>
