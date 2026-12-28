@@ -92,7 +92,7 @@ function Logo({ light }: { light: boolean }) {
       className={`flex items-center gap-2.5 leading-none transition-colors duration-300 ${light ? "text-white" : "text-ink"}`}
     >
       <img
-        src="/clinic-logo.svg"
+        src="/clinic-logo-teal-blue.png"
         width={52}
         height={52}
         alt=""
